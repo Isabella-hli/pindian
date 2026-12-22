@@ -1,0 +1,7 @@
+runs/
+.env
+.env.*
+node_modules/
+*.log
+docs/resume/
+.qoder-office-pptx-locks/
