@@ -85,7 +85,7 @@ runs/            运行时产物（分析任务目录，gitignore）
 
 - `docs/portfolio/pindian-portfolio.pdf`：12 页项目作品集（背景与边界 → 方案与规范 → 评测与迭代 → 真实运行与 badcase 复盘）
 - `docs/portfolio/pindian-portfolio.pptx`：可编辑源文件
-- `docs/portfolio-shots/`：真实运行截图与导出原件（示例 20 条，2026-12-22 运行）
+- `docs/portfolio-shots/`：真实运行截图与导出原件（示例 20 条，2026-12-23 运行）
 - `docs/prompts/pipeline-v4.md`：定稿流程版提示词存档
 - 在线体验：<https://isabella-hli.github.io/demo/pindian/>（离线回放 20 条示例的真实运行结果，不调用模型）
 
