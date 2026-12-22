@@ -265,8 +265,19 @@ D:/work/pindian/
 - 交付位置：简历 PDF 备份 `D:\work\秋招\get-offer-data\resumes\AI产品经理方向-v14.pdf`；项目内副本在 `docs/resume/`（PDF + tex + 照片；四份 PDF 字节一致，SHA256 ffa660a7…519b35）。
 - 未做：未公开发布评点仓库或作品集链接（简历里评点暂无超链接）；未外发、未代投。
 
+### 20. 公开仓库、在线演示与简历 v15（2026-12-23）
+
+- 用户要求：「把这个东西存到我的 github 仓库里面 并在简历上附上链接 顺便把我的个人网页也改一下 之前和现在这个项目的可交互 demo 也在网页上可以跳转」。
+- 本地仓库：`git init -b main`，`.gitignore` 增加 `docs/resume/`（含手机号与照片的简历不入公开仓库）与 `.qoder-office-pptx-locks/`；已忽略 `runs/`、`.env`、`.env.*`、`node_modules/`、`*.log`。提交 60 个文件（源码、测试、data、docs 除 resume 外、作品集与截图、提示词存档）；`git grep` 复查无 `sk-` 形态密钥、无 `.env`/`runs/`/简历入库。远端 `origin = https://github.com/Isabella-hli/pindian.git`。
+- 作品集文件 `git mv` 改为 `docs/portfolio/pindian-portfolio.pdf` / `.pptx`（原中文长文件名链接不便），README 增「作品集与真实产物」段并补合规说明（评测集 AI 初标、自建评测集上迭代调优）。
+- 简历 v15：`D:\work\秋招\latex\AI产品经理方向-v15.tex/.pdf`（v14 保留）：评点项目行补 `github.com/Isabella-hli/pindian` 与作品集 PDF 两条链接（与课笺同格式），其余与 v14 一致；XeLaTeX 两遍、A4 一页、无 Overfull/缺字、PDF 内嵌 5 条 URI、字体嵌入；110dpi 渲染查看。副本 `docs/resume/黄丽-产品经理实习-简历-v15.pdf/.tex` 与数据目录 `resumes/AI产品经理方向-v15.pdf`（SHA256 54429cc7…eab4c）。
+- 个人主页（`D:\work\portfolio-site`）：02 页课笺板块加「打开离线演示 / GitHub 仓库 / 作品集 PDF」按钮组；新增评点板块（为什么做 / 怎么做 / 评测与迭代 / 还没做好的地方 / 可以打开看的文件，数字口径与作品集、简历一致）；封面文案与 02 页导语改为同时提课笺与评点。
+- 两个离线演示：`portfolio-site/demo/pindian/` 复制评点真实前端 + `demo-adapter.js` 拦截 `/api/*`，回放 `runs/20261223-071659-085`（示例 20 条：有效痛点 12、无痛点好评 0、噪声 8、失败 0）的 `report.json`、`labels.csv`、`report.md` 原件，进度条按步推进，可导出，不调用模型；`portfolio-site/demo/kejian/` 复制课笺前端（含 KaTeX 字库），不开服务时走应用自带离线演示模式（载入示例要求 → 编辑确认大纲 → 本地模板课后反馈）；两页共用 `demo/demo-bar.css` 说明条并可互跳、回主页 `#now`。`serve.mjs` 增加目录 index.html 映射与 `.mjs/.json/.woff2` 等 MIME。
+- 核验：本机起 `serve.mjs`（127.0.0.1:8080，已停），无头 Chrome 实测两个演示页（评点回放报告与导出、课笺离线流程与反馈）、主页两个演示按钮跳转正确、1440 与 390 宽度无横向溢出，截图逐张查看；README 同步更新（目录、两个离线演示、说明）。
+- 仓库上线状态与待办见下方「下一步」：GitHub 上尚无 `Isabella-hli/pindian`，且本机无 gh / 未登录 GitHub 浏览器，推送返回 Repository not found；已请用户新建空公开仓库后由本机推送，再推送主页仓库并核对线上链接。
+
 ## 下一步（按顺序）
-1. 可选：个人主页 / 投递文案加入评点；如公开仓库或作品集链接，再补进简历
+1. 用户在 GitHub 新建公开空仓库 `pindian` 后：`git push -u origin main`（评点仓库，含作品集 PDF）；`git push origin main`（个人主页，GitHub Pages 自动发布），核对线上主页 `#now`、`/demo/pindian/`、`/demo/kejian/` 与评点仓库、作品集 PDF 链接均 200
 2. 可选：抽 20% 评测集人工复核 AI 初标；或建一份未参与迭代的留出集验证泛化
 
 ## 待确认 / 风险
