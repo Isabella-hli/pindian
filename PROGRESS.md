@@ -5,7 +5,7 @@
 
 ## 当前状态（2026-12-23）
 
-阶段：**MVP 已完成并有真实评测**（spec/contract/AGENTS 已写；M1–M11 完成、63 项测试全绿；首轮 baseline/pipeline 评测全部达标；提示词迭代到 v4 并定稿；作品集 PPT/PDF 已出，简历 v14 已写入评点）
+阶段：**MVP 已完成并有真实评测，已公开仓库与在线演示**（spec/contract/AGENTS 已写；M1–M11 完成、63 项测试全绿；提示词 v4 定稿；作品集 PPT/PDF 已出；简历 v15 带仓库与作品集链接；GitHub `Isabella-hli/pindian` 与个人主页两个离线演示已上线）
 
 ```
 D:/work/pindian/
@@ -21,7 +21,7 @@ D:/work/pindian/
 │  ├─ portfolio-draft.md       ← 作品集文字初稿（12 页）
 │  ├─ portfolio/               ← 作品集 PPT/PDF（12 页）
 │  ├─ portfolio-shots/         ← 真实页面截图与导出原件
-│  └─ resume/                  ← 简历 v14（PDF + XeLaTeX 源 + 照片）
+│  └─ resume/                  ← 简历 v14 / v15（PDF + XeLaTeX 源 + 照片，已 gitignore）
 ├─ scripts/
 │  └─ sample-eval.mjs          ← 200 条分层抽样脚本（固定种子，可复现）
 ├─ src/                        ← 四层：access/pipeline/capabilities/data + shared
@@ -274,11 +274,12 @@ D:/work/pindian/
 - 个人主页（`D:\work\portfolio-site`）：02 页课笺板块加「打开离线演示 / GitHub 仓库 / 作品集 PDF」按钮组；新增评点板块（为什么做 / 怎么做 / 评测与迭代 / 还没做好的地方 / 可以打开看的文件，数字口径与作品集、简历一致）；封面文案与 02 页导语改为同时提课笺与评点。
 - 两个离线演示：`portfolio-site/demo/pindian/` 复制评点真实前端 + `demo-adapter.js` 拦截 `/api/*`，回放 `runs/20261223-071659-085`（示例 20 条：有效痛点 12、无痛点好评 0、噪声 8、失败 0）的 `report.json`、`labels.csv`、`report.md` 原件，进度条按步推进，可导出，不调用模型；`portfolio-site/demo/kejian/` 复制课笺前端（含 KaTeX 字库），不开服务时走应用自带离线演示模式（载入示例要求 → 编辑确认大纲 → 本地模板课后反馈）；两页共用 `demo/demo-bar.css` 说明条并可互跳、回主页 `#now`。`serve.mjs` 增加目录 index.html 映射与 `.mjs/.json/.woff2` 等 MIME。
 - 核验：本机起 `serve.mjs`（127.0.0.1:8080，已停），无头 Chrome 实测两个演示页（评点回放报告与导出、课笺离线流程与反馈）、主页两个演示按钮跳转正确、1440 与 390 宽度无横向溢出，截图逐张查看；README 同步更新（目录、两个离线演示、说明）。
-- 仓库上线状态与待办见下方「下一步」：GitHub 上尚无 `Isabella-hli/pindian`，且本机无 gh / 未登录 GitHub 浏览器，推送返回 Repository not found；已请用户新建空公开仓库后由本机推送，再推送主页仓库并核对线上链接。
+- 上线完成：用户在聊天中明确授权后，用 GitHub CLI 官方 OAuth client（`178c6fc778ccc68e1d6a`）走设备码流程创建公开仓库 `https://github.com/Isabella-hli/pindian`；OAuth 令牌仅用于 API 建仓，未写入仓库或日志。Git 推送复用系统已有 Git Credential Manager（不读取/导出凭据）：评点 `main` 推至 `1064c91`，个人主页推至 `5051c67`。首次误用 GitHub App client ID 得到无仓库权限的 integration token（API 403），已查明并改用官方 OAuth client 后成功。
+- 线上核验：仓库首页、README raw、`docs/portfolio/pindian-portfolio.pdf`、真实运行 Markdown 报告、课笺仓库与作品集均返回 200；GitHub Pages 已发布，主页 `#now` 含评点板块与全部按钮，`/demo/pindian/` 与 `/demo/kejian/` 返回 200。用浏览器实际打开线上评点演示并点「开始分析」：20/20 完成、有效痛点 12、噪声 8、失败 0、问题排行与导出正常；线上课笺演示实际走通「载入示例要求 → 使用圆专题演示大纲 → 确认大纲 → 空题配题页 → 课后反馈 → 本地模板生成反馈」，未调用模型。
 
 ## 下一步（按顺序）
-1. 用户在 GitHub 新建公开空仓库 `pindian` 后：`git push -u origin main`（评点仓库，含作品集 PDF）；`git push origin main`（个人主页，GitHub Pages 自动发布），核对线上主页 `#now`、`/demo/pindian/`、`/demo/kejian/` 与评点仓库、作品集 PDF 链接均 200
-2. 可选：抽 20% 评测集人工复核 AI 初标；或建一份未参与迭代的留出集验证泛化
+1. 可选：抽 20% 评测集人工复核 AI 初标；或建一份未参与迭代的留出集验证泛化
+2. 可选：把线上演示地址补进投递文案（当前简历已有仓库与作品集 PDF 链接）
 
 ## 待确认 / 风险
 - 模型已定 DeepSeek（`deepseek-chat`），Key 已配到用户环境变量（不写入仓库）
